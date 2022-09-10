@@ -3,7 +3,7 @@
 _All code snippets in this section refer to the file `~/.config/leftwm/themes/THEME/theme.ron`_  
 Where THEME is the theme you want to configure, you can use 'current' if you are modifying the theme you are using.
 
-_Note: for config in `toml` pleas refer to the [legacy documentation](Theme-Config-toml.md)_
+_Note: for config in `toml` pleas refer to the [legacy documentation](Theme-Config-toml)_
 
 ## Terms
 
