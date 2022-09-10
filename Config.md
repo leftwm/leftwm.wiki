@@ -268,7 +268,8 @@ height: 1440
 width: 2560
 // workspace specific configuration: 1200px
 max_window_width: 1200
-)]```
+)]
+```
 
 **Note: This is only available in LeftWM >=0.2.9. It is currently only available through aur/leftwm-git or building from source.**
 
@@ -297,16 +298,12 @@ workspaces: [
 ```
 After specifying id in `config.toml`, you can refer to it by wsid in `theme.toml` like below:
 ```rust
-gutter: [(
-       side: Left, // set a 20 pixel margin on the left side of workspace id 1
-       value: 20,
-       wsid: 1
-       ),
-       (
-       side: Right, // set a 20 pixel margin on the right side of workspace id 0
-       value: 20,
-       wsid: 0
-       )]
+gutter: [
+    // set a 20 pixel margin on the left side of workspace id 1
+    ( side: Left, value: 20, wsid: 1 ),
+    // set a 20 pixel margin on the right side of workspace id 0
+    ( side: Right, value: 20, wsid: 0 )
+]
 ```
 Note that leftwm will consider a configuration that assigns only some, but not all, workspaces an ID to be invalid. The following would result in logging a warning message and falling back to the default config:
 
