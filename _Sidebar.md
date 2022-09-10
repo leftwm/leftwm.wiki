@@ -37,4 +37,4 @@
 
 [Legacy TOML Config](Config-toml)
 
-[Legacy TOML Theme Config](Theme-Config-toml)\
+[Legacy TOML Theme Config](Theme-Config-toml)
