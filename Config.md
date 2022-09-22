@@ -3,7 +3,7 @@
  _All code snippets in this section refer to the file `~/.config/leftwm/config.ron`_  
  All entries require a modifier, even if blank: `modifier: []`
 
-_Note: for config in `toml` please refer to the [legacy documentation](Config-toml).
+Note: for config in `toml` please refer to the [legacy documentation](Config-toml).
 
 ***Important: You will need to reload (recommended SoftReload, as it tries to preserve the WM state as far as possible) in order to apply changes to `config.ron`.***
 
