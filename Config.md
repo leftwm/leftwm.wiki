@@ -3,7 +3,8 @@
  _All code snippets in this section refer to the file `~/.config/leftwm/config.ron`_  
  All entries require a modifier, even if blank: `modifier: []`
 
-_Note: for config in `toml` pleas refer to the [legacy documentation](Config-toml)_
+_Note: for config in `toml` please refer to the [legacy documentation](Config-toml).
+
 ***Important: You will need to reload (recommended SoftReload, as it tries to preserve the WM state as far as possible) in order to apply changes to `config.ron`.***
 
 ## Terms
@@ -70,7 +71,7 @@ _Note: for config in `toml` pleas refer to the [legacy documentation](Config-tom
 # Autostart
 
 Actually not part of `config.ron` but kind of belongs here:
-There is basically three ways to autostart applications with `LeftWM` session login (and restart them when executing `SoftReload`/`HardReload`)
+There are basically three ways to autostart applications with `LeftWM` session login (and restart them when executing `SoftReload`/`HardReload`)
 1. XDG_AUTOSTART: to use this, place a `.desktop` file in `~/.config/autostart` (more info about desktop entries can be found in the [ArchWiki](https://github.com/leftwm/leftwm/wiki/Config/_edit)
 2. `up`/`down` scripts in [the theme](https://github.com/leftwm/leftwm/wiki/Themes#requirements-for-a-theme---up-and-down-scripts)
 3. the same scripts can be placed in `~/.config/leftwm/` in order to be theme agnostic
