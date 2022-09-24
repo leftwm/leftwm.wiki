@@ -50,3 +50,7 @@ leftwm-command "SendWindowToTag 2" "SendWorkspaceToTag 0 2"
 | ToggleFullScreen | | Makes currently focused window fullscreen/non-fullscreen |
 | ToggleSticky | | Makes currently focused window sticky/non-sticky |
 | ReturnToLastTag| | Switch back to the last visited tag. Only available in LeftWM >=0.3.0 |
+| ReleaseScratchPad | `scratchpad name`, `tag id` or no argument | Move the currently focused scratchpad or the scratchpad with `scratchpad name` to `tag id` or the current tag if nothing provided as argument. Only available in LeftWM > 0.2.11 |
+| AttachScratchPad | `scratchpad name` | Attach the currently selected window to the given scratchpad. Only available in LeftWM > 0.2.11 |
+| NextScratchPadWindow | `scratchpad name` | Cycle to the next scratchpad window only if the given scratchpad is visible. Only available in LeftWM > 0.2.11 |
+| PrevScratchPadWindow | `scratchpad name` | Cycle to the previous scratchpad window only if the given scratchpad is visible. Only available in LeftWM > 0.2.11 |
