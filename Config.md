@@ -67,6 +67,9 @@ Note: for config in `toml` please refer to the [legacy documentation](Config-tom
   - [ToggleFullScreen](#togglefullscreen)
   - [ToggleSticky](#togglesticky)
   - [ToggleScratchPad](#togglescratchpad)
+  - [ReleaseScratchPad](#releasescratchpad)
+  - [AttachScratchPad](#attachscratchpad)
+  - [NextScratchPadWindow/PrevScratchPadWindow](#nextscratchpadwindowprevscratchpadwindow)
 
 # Autostart
 
@@ -833,9 +836,52 @@ Example:
 
 ```rust
 (command: ToggleScratchPad,
-value: "Alacritty" # Name set for the scratchpad,
+value: "Alacritty" /* Name set for the scratchpad */,
 modifier: ["modkey"],
 key: "p")
 ```
 **Note: This command requires a value field to be specified**.
 **Note: This is only available in LeftWM >=0.2.8.**
+
+## ReleaseScratchPad
+
+Moves the window in a scratchpad to a tag and removes the empty scratchpad.
+
+The value can be one of the following:
+* Empty or omitted: Use the currently focused scratchpad and the currently focused tag.
+* `<tag id>`: Move the currently focused scratchpad to the tag with `<tag id>`
+* `<scratchpad name>`: Move the window in the scratchpad with the name `<scratchpad>` to the current tag even if the scratchpad is not currently visible.
+
+Example:
+
+```rust
+(command: ReleaseScratchPad, value: "Alacritty", modifier: ["modkey", "Control", "Shift"], key: "p"),
+```
+
+Another use case is to move the window in a scratchpad to a specific tag and removing the empty scratchpad
+in 1 keybinding:
+
+```rust
+(command: Execute, value: "leftwm-command \"ReleaseScratchPad\" \"SendWindowToTag 1\"", modifier: ["modkey", "Shift"], key: "1"),
+```
+
+## AttachScratchPad
+
+Attaches the currently selected window to a scratchpad. The value needs to be the name of the scratchpad to which the selected window will be attached. This command makes it possible to have more than 1 window in a scratchpad.
+
+Example:
+
+```rust
+(command: AttachScratchPad, value: "Alacritty", modifier: ["modkey", "Shift"], key: "1"),
+```
+
+## NextScratchPadWindow/PrevScratchPadWindow
+
+Cycles through the scratchpad windows. The value needs to be a valid scratchpad name. Note that this command will be ignored if the given scratchpad is not visible.
+
+Example:
+
+```rust
+(command: NextScratchPadWindow, value: "Alacritty", modifier: ["modkey", "Shift", "Control"], key: "comma"),
+(command: PrevScratchPadWindow, value: "Alacritty", modifier: ["modkey", "Shift", "Control"], key: "period"),
+```
