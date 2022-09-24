@@ -356,14 +356,14 @@ would spawn also the children windows on tag 3 even if the parent krita window w
 
 # Scratchpads
 
-A scratchpad is a window which you can call to any tag and hide it when not needed. These windows can be any application which can be run from a terminal. To call a scratchpad you will require a keybind for [ToggleScratchPad](#togglescratchpad).
+A scratchpad is a set of windows which you can call to any tag and hide it when not needed. These windows can be any set of application which can be run from a terminal. To call a scratchpad you will require a keybind for [ToggleScratchPad](#togglescratchpad). When you want to manipulate the currently focused scratchpad, other commands like [ReleaseScratchPad](#releasescratchpad), [AttachScratchPad](#attachscratchpad) and [NextScratchPadWindow/PrevScratchPadWindow](#nextscratchpadwindowprevscratchpadwindow) are available.
 
 Example:
 
 ```rust
 scratchpad: [
     ( name: "Alacritty", // This is the name which is referenced when calling (case-sensitive)
-      value: "alacritty", // The command to load the application if it isn't started
+      value: "alacritty", // The command to load the application if it isn't started (first application to start)
       // x, y, width, height are in pixels when an integer is inputted or a percentage when a float is inputted.
       // These values are relative to the size of the workspace, and will be restricted depending on the workspace size.
       x: 860, y: 390, height: 300, width: 200 
@@ -371,7 +371,7 @@ scratchpad: [
 ]
 ```
 
-**Note: This is only available in LeftWM >=0.2.8.**
+**Note: The scratchpad and `ToggleScratchPad` are only available in LeftWM >=0.2.8 and the other scratchpad manipulating commands in LeftWM > 0.2.11**
 
 # Keybind
 
