@@ -28,6 +28,7 @@
 | " | quotedbl |
 | ' | apostrophe |
 | ( | parenleft |
+| - | minus |
 | è | egrave |
 | _ | underscore |
 | ç | ccedilla |
