@@ -21,15 +21,15 @@
 | Leftwm-check works, but I still get a black screen and keybindings don't work | You may not have XDG_RUNTIME_DIR set. | Install elogind or follow the guide. |
 
 ## Azerty mapping
-| Num | Key | Keysyms |
-|-|-|:-:|
-| 1 | & | ampersand |
-| 2 | é | eacute |
-| 3 | " | quotedbl |
-| 4 | ' | apostrophe |
-| 5 | ( | parenleft |
-| 6 | - | minus |
-| 7 | è | egrave |
-| 8 | _ | underscore |
-| 9 | ç | ccedilla |
-| 0 | à | agrave |
+| Key | Keysyms |
+|-|:-:|
+| & | ampersand |
+| é | eacute |
+| " | quotedbl |
+| ' | apostrophe |
+| ( | parenleft |
+| - | minus |
+| è | egrave |
+| _ | underscore |
+| ç | ccedilla |
+| à | agrave |
