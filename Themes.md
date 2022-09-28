@@ -5,7 +5,7 @@ With LeftWM, there are two types of configs:
 
 * **Theme Configuration files:** The appearance of your desktop is different. It’s fun to try new looks and feels. It’s fun to tweak and customize the appearance (AKA: [ricing](https://www.reddit.com/r/unixporn/comments/3iy3wd/stupid_question_what_is_ricing/)). It’s fun to share so others can experience your awesome desktop! LeftWM is built around this concept. By pulling all these settings out into themes, you can now easily tweak, switch, and share your experiences. This configuration is spread between `theme.ron` and related files contained within a theme's folder.
 
-**Important note:** *the `toml` language for config and theme files is about to be deprecated. Please consider migratin to our new standard language `ron`. For legacy docomentation have a look at the according wiki pages.*
+**Important note:** *the `toml` language for config and theme files is about to be deprecated. Please consider migrating to our new standard language `ron`. For legacy documentation have a look at the according wiki pages.*
 
 # We want your themes
 
@@ -16,7 +16,7 @@ We are looking to expand the list of available themes for an upcoming release. I
 
 A theme has only two requirements. An `up` and a `down` executable/script. They can be written in whatever makes you happy. The `up` script you guessed it starts up all the things that make your theme unique and awesome. The `down` script restores the environment to an un-themed state. A theme should be self contained if possible so that it can be shared and doesn’t interfere with other themes. For example when booting an application with a config file, put the config file in the theme folder instead of ~/.config. This way other themes can use the same application 
 
-**Important note:** *as a convention unloading a theme should happen with a `down` script, which undos all of the things the `up` script had launched and should be symlinked or copied to `/tmp/leftwm-down-theme`. The following snippet is widely used:*
+**Important note:** *as a convention unloading a theme should happen with a `down` script, which undoes all of the things the `up` script had launched and should be symlinked or copied to `/tmp/leftwm-down-theme`. The following snippet is widely used:*
 ```bash
 export SCRIPTPATH="$( cd "$(dirname "$0")" ; pwd -P )"
 
