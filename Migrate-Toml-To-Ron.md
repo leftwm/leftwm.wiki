@@ -30,12 +30,12 @@ There are some aspects that apply to `config` and `theme` files, so lets have a 
     - `layout_mode` values: `Tag`, `Workspace`
     - `Layout` values: `CenterMain`, `Fibonacci`, `Monocle` etc.
     - `Command` values: `SoftReload`, `GoToTag`, `ToggleSticky` etc.
-    Node: The `value` field in keybinds still uses a `String` as its value
+    **Note:** The `value` field in keybinds still uses a `String` as its value
 1. If you used `inline arrays` for keybinds in `toml` (often referred to as "compact notation or syntax") this step might already been taken care of by the replacement of `{}` with `()`
     Otherwise you need a couple of extra steps:
     - remove all the `[[keybind]]` lines
     - wrap each keybind in `( ... ),`
-      **Note** the comma as all keybinds will form a list
+      **Note:** The comma is appended here, as all keybinds will form a list.
     - wrap all the keybinds in a `keybind: [ ... ]` list item
 
 ### Theme specific 
