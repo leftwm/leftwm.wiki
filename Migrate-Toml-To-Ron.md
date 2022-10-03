@@ -15,7 +15,7 @@ We plan to add a equvalent feature to `leftwm-theme` soon.
 There are some aspects that apply to `config` and `theme` files, so lets have a look at those first:
 
 1. The config/theme needs to be wrapped in `( ... )`
-  Note: this is a stuct in Ron and it optionally can come with a name like `config( ... )`, we are not making any use of named stucts so for leftwm it can be omitted.
+    Note: this is a stuct in Ron and it optionally can come with a name like `config( ... )`, we are not making any use of named stucts so for leftwm it can be omitted.
 1. Before the main struct it is recommended to add a line with `#![enable(implicit_some)]` so the parser can infer a lot of cases, where wrapping the value into `Some( ... )` would be needed for any optional fields.
 1. Comments use `//` so you can replace any `#` that does not belong to the previous bullet or to a color value
 1. The assignement symbol is `:` so you can safely replace any occurence of `=` (or ` =` if you want to clean up the appearence in one go) with `:`
@@ -26,16 +26,16 @@ There are some aspects that apply to `config` and `theme` files, so lets have a 
 ### Config specific
 
 1. The ron parser knows the types associated with a field, that means we don't need to use `Strings` for assigning those fields. This applies to:
-  - `focus_behaviour` values: `Sloppy`, `ClickTo`, `Driven`
-  - `layout_mode` values: `Tag`, `Workspace`
-  - `Layout` values: `CenterMain`, `Fibonacci`, `Monocle` etc.
-  - `Command` values: `SoftReload`, `GoToTag`, `ToggleSticky` etc.
+    - `focus_behaviour` values: `Sloppy`, `ClickTo`, `Driven`
+    - `layout_mode` values: `Tag`, `Workspace`
+    - `Layout` values: `CenterMain`, `Fibonacci`, `Monocle` etc.
+    - `Command` values: `SoftReload`, `GoToTag`, `ToggleSticky` etc.
     Node: The `value` field in keybinds still uses a `String` as its value
 1. If you used `inline arrays` for keybinds in `toml` (often referred to as "compact notation or syntax") this step might already been taken care of by the replacement of `{}` with `()`
-  Otherwise you need a couple of extra steps:
-  - remove all the `[[keybind]]` lines
-  - wrap each keybind in `( ... ),` (Note the comma as all keybinds will form a list)
-  - wrap all the keybinds in a `keybind: [ ... ]` list item
+    Otherwise you need a couple of extra steps:
+    - remove all the `[[keybind]]` lines
+    - wrap each keybind in `( ... ),` (Note the comma as all keybinds will form a list)
+    - wrap all the keybinds in a `keybind: [ ... ]` list item
 
 ### Theme specific 
 
