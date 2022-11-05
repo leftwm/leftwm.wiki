@@ -518,7 +518,7 @@ Example:
 
 ```rust
 (command: ToggleFloating,
-modifier: ["modkey", "Ctrl"],
+modifier: ["modkey", "Contorl"],
 key: "f")
 ```
 
