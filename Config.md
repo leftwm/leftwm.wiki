@@ -186,7 +186,7 @@ Leftwm now has 2 layout modes, Workspace and Tag. These determine how layouts ar
 Default:
 
 ```rust
-layout_mode: Workspace // Can be Workspace or Tag
+layout_mode: Tag // Can be Workspace or Tag
 ```
 
 # Tags
