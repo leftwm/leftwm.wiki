@@ -323,10 +323,12 @@ workspaces: [
 
 Window rules allow to define how a window matching some properties should be spawned. As of now, a window can be matched by two properties:
 
-* `window_class`, corresponding to the property `WM_CLASS` of a window in a X server. 
+* `window_class`, corresponding to the property `WM_CLASS` of a window in a X server.
 * `window_title`, corresponding to the `_NET_WM_NAME` or the `WM_NAME` of a window. Both will be inspected if a window rule is defined by `window_title`. This takes precedence over `window_class`, since it is more specific.
 
 The properties of a window can be inspected by launching [xprop](https://www.x.org/releases/X11R7.5/doc/man/man1/xprop.1.html) on a terminal and clicking the desired window.
+
+Both `window_class` and `window_title` can be given as an exact string match or regular expression correspoding to [RE2 Syntax](https://github.com/google/re2/wiki/Syntax)
 
 Example:
 
@@ -336,6 +338,10 @@ window_rules: [
   ( window_class: "Navigator", spawn_on_tag: 2 ),
   // windows whose window title is "Pentablet" will be spawned floating on tag 9
   ( window_title: "Pentablet", spawn_on_tag: 9, spawn_floating: true ),
+  // windows whose WM_CLASS matches "*.app_2.*" regular expression will be spawn on tag 2
+  ( window_class: "*.app_2*", spawn_on_tag: 2 ),
+  // windows whose window_title matches `*.app_5.*` regular expression will be spawn on tag 5
+  ( window_title: "*.app_5.*", spawn_on_tag: 5 ),
 ]
 ```
 
