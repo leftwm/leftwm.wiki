@@ -47,6 +47,7 @@ Note: for config in `toml` please refer to the [legacy documentation](Config-tom
   - [MoveWindowUp](#movewindowup)
   - [MoveWindowDown](#movewindowdown)
   - [MoveWindowTop](#movewindowtop)
+  - [SwapWindowTop](#swapwindowtop)
   - [MoveToTag](#movetotag)
   - [FocusWindowUp](#focuswindowup)
   - [FocusWindowDown](#focuswindowdown)
@@ -554,12 +555,22 @@ key: "Down")
 
 ## MoveWindowTop
 
-Re-orders the focused window within the current workspace (moves to the top of the stack).
+Re-orders the focused window within the current workspace (moves to the top of the stack). Takes an optional argument, if it is set to false, calling the command while the top window is focused results in no action. Otherwise it will move the top window one position down. By default it will move the top window one position down.
 
 Default:
 
 ```rust
 (command: MoveWindowTop,
+modifier: ["modkey"],
+key: "Return")
+```
+## SwapWindowTop
+Swaps the focused window with the window on top of the stack in the current workspace. Takes an optional argument, if it is set to false, calling the command while the top window is focused results in no action. Otherwise it will swap the top window with the one below it. By default it will swap with the one below it.
+
+Example:
+
+```rust
+(command: SwapWindowTop,
 modifier: ["modkey"],
 key: "Return")
 ```
