@@ -35,7 +35,8 @@ leftwm-command "SendWindowToTag 2" "SendWorkspaceToTag 0 2"
 | MoveWindowToPreviousWorkspace | | moves currently focused window to previous workspace |
 | MoveWindowDown | | moves currently focused window down once |
 | MoveWindowUp | | moves currently focused window up once |
-| MoveWindowTop | | moves currently focused window to the top |
+| MoveWindowTop |`swap` | bool (default true), moves currently focused window to the top, if `swap` and focused window is already on top move it one position down. If not `swap` and focused window is already on top, nothing happens |
+| SwapWindowTop |`swap` | bool (default true), swaps currently focused window with the top one , if `swap` and focused window is already on top swap it with the one below it. If not `swap` and focused window is already on top, nothing happens |
 | FloatingToTile | | pushes currently focused floating window back to tiling mode |
 | TileToFloating | | Switch currently focused tiled window to floating mode |
 | ToggleFloating | | Switch currently focused window between tiled and floating mode |
