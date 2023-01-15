@@ -268,12 +268,13 @@ Example:
 max_window_width: 0.4
 
 workspaces =
-[(y: 0
-x: 0
-height: 1440
-width: 2560
+[(output: "HDMI-1",
+y: 0,
+x: 0,
+height: 1440,
+width: 2560,
 // workspace specific configuration: 1200px
-max_window_width: 1200
+max_window_width: 1200,
 )]
 ```
 
@@ -281,43 +282,53 @@ max_window_width: 1200
 
 # Workspaces
 
-Workspaces are how you view tags (desktops). A workspace is a area on a screen or most likely the whole screen. in this areas you can view a given tag.
+Workspaces are how you view tags (desktops). A workspace is an area on a screen or most likely the whole screen. in these areas you can view a given tag.
 
 Default: `workspaces: []` (one workspace per screen)
 
+Workspaces are only applied if the specified output is the name of a connected screen. The output is also used as identifier of the workspace.
+
+You can get the output names by running `xrandr` in your terminal.
+
 Example (two workspaces on a single ultrawide):
+```rust
+workspaces: [
+    ( output: "HDMI-1", y: 0, x: 0, height: 1440, width: 1720 ),
+    ( output: "HDMI-1", y: 0, x: 1720, height: 1440, width: 1720 ),
+]
+```
+You can also use the `relative` field to simplify configuration. If set to `true`, all size-related fields get relative to the output's current setup. You can set multiple workspaces per screen.
+
+Again the example for an ultra-wide screen:
 
 ```rust
 workspaces: [
-    ( y: 0, x: 0, height: 1440, width: 1720 ),
-    ( y: 0, x: 1720, height: 1440, width: 1720 ),
+    ( output: "HDMI-1", relative: true, y: 0, x: 0, height: 1440, width: -1720 ), // Subtract from full screen width.
+    ( output: "HDMI-1", relative: true, y: 0, x: 1720, height: 1440, width: -1720 ),
 ]
 ```
-
-Some features in your theme can be set for specific workspaces, such as gutters. If you have multiple workspaces defined in your `config.ron` and wish to apply workspace-specific settings, you need to add an ID field to your workspaces definition:
-
-```rust
-workspaces: [
-    ( y: 0, x: 0, height: 1440, width: 1720, id: 0 ),
-    ( y: 0, x: 1720, height: 1440, width: 1720, id: 1 ),
-]
-```
-After specifying id in `config.toml`, you can refer to it by wsid in `theme.toml` like below:
+You can refer to a specific workspace by output in theme.toml like below:
 ```rust
 gutter: [
-    // set a 20 pixel margin on the left side of workspace id 1
-    ( side: Left, value: 20, wsid: 1 ),
-    // set a 20 pixel margin on the right side of workspace id 0
-    ( side: Right, value: 20, wsid: 0 )
+    // set a 20 pixel margin on the left side of screen HDMI-1
+    ( side: Left, value: 20, output: "HDMI-1" ),
+    // set a 20 pixel margin on the right side of screen eDP1
+    // Here, the second defined workspace for eDP1 is specified.
+    ( side: Right, value: 20, output: "eDP1", id: 2 )
 ]
 ```
-Note that leftwm will consider a configuration that assigns only some, but not all, workspaces an ID to be invalid. The following would result in logging a warning message and falling back to the default config:
 
+# Auto Derive Workspaces
+
+> This feature was introduced in #848
+
+You can configure this feature if you want a hardcoded workspace layout. If you set it to false, leftwm will not try to automatically assign each screen at least one workspace and thus will only use workspaces specifically defined in [#Workspaces](#Workspaces).
+
+If no workspace in the hardcoded workspaces matches a currently connected screen, this will fall back to true to prevent a broken setup.
+
+Default:
 ```rust
-workspaces: [
-    ( y: 0, x: 0, height: 1440, width: 1720 ),
-    ( y: 0, x: 1720, height: 1440, width: 1720, id: 1 ),
-]
+auto_derive_workspaces: true
 ```
 
 # Window Rules
@@ -330,6 +341,12 @@ Window rules allow to define how a window matching some properties should be spa
 The properties of a window can be inspected by launching [xprop](https://www.x.org/releases/X11R7.5/doc/man/man1/xprop.1.html) on a terminal and clicking the desired window.
 
 Both `window_class` and `window_title` can be given as an exact string match or regular expression correspoding to [RE2 Syntax](https://github.com/google/re2/wiki/Syntax)
+
+These window rules are currently implemented:
+- `spawn_floating` When specified, spawns the window in floating or (when false) in tiling mode.
+- `spawn_on_tag` Spawns the window on the specified tag.
+- `spawn_on_workspace` Spawns window on the first found workspace on this output.
+- `spawn_on_workspace_id` When multiple workspaces are on a output, use the first/second/... found, starting with 1.
 
 Example:
 
