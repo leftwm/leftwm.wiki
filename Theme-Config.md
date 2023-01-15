@@ -71,12 +71,24 @@ Examples:
 The above settings will apply to all workspaces. If you want to only apply the left gutter to a specific workspace use this configuration:
 ```rust
 gutter: [(
-       side: Top,
-       value: 20,
-       wsid: 1
-       )]
+    side: Top,
+    value: 20,
+    output: "HDMI-1",
+)]
 ```
-This assumes your `config.ron` includes a workspace definition with an id of 1. Also be aware that if you assign an ID for any workspace in your `config.ron`, you must assign an ID to ALL workspaces in the `config.ron`. Otherwise leftwm will fall back to the default theme and log a warning message about your config settings.
+This assumes you have a screen connected named `HDMI-1` (see workspace’s output field), otherwise it will not apply the gutter.
+
+If you have multiple workspaces on one screen, you can additionally add the `id` field to specify which. This fields counts the workspaces defined on a screen beginning with 1.
+Example:
+```rust
+gutter: [(
+    side: Top,
+    value: 20,
+    output: "HDMI-1",
+    // Use the second workspace on the screen
+    id: 2,
+)]
+```
 
 **Note: This is only available in LeftWM >=0.2.8. It is currently only available through aur/leftwm-git or building from source.**
 
