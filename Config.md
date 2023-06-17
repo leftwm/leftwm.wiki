@@ -755,26 +755,27 @@ key: "n")
 
 ## FocusNextTag
 
-Moves the focus from the current tag to the next tag in a given workspace.
+Moves the focus from the current tag to the next tag in a given workspace. An optional parameter can be specified to change the behavior of focusing. No value or ```default``` will simply move focus to the next tag, ```goto_used``` and ```ignore_empty``` will go to the next used tag, and ```goto_empty``` and ```ignore_used``` will go to the next empty tag.
 
 Example:
 
 ```rust
-(command: FocusNextTag,
-modifier: ["modkey"],
-key: "Right")
+(command: FocusNextTag, modifier: ["modkey"], key: "n"), // current default config
+// (command: FocusNextTag, value: "default", modifier: ["modkey"], key: "n"), // same behaviour as no value
+command: FocusNextTag, value: "goto_used", modifier: ["modkey", "Shift"], key: "n"), //same as value `ignore_empty`
+(command: FocusNextTag, value: "goto_empty", modifier: ["modkey", "Alt"], key: "n"), //same as value `ignore_used`
 ```
-
 ## FocusPreviousTag
 
-Moves the focus from the current tag to the previous tag in a given workspace.
+Moves the focus from the current tag to the next tag in a given workspace. An optional behavioral parameter can be specified in the same way as with [FocusNextTag](#FocusNextTag).
 
 Example:
 
 ```rust
-(command: FocusPreviousTag,
-modifier: ["modkey"],
-key: "Left")
+(command: FocusPreviousTag, modifier: ["modkey"], key: "m"), // current default config
+// (command: FocusPreviousTag, value: "default", modifier: ["modkey"], key: "m"), // same behaviour as no value
+(command: FocusPreviousTag, value: "ignore_empty", modifier: ["modkey", "Shift"], key: "m"), //same as value `goto_used`
+(command: FocusPreviousTag, value: "ignore_used", modifier: ["modkey", "Alt"], key: "m"), //same as value `goto_empty`        
 ```
 
 ## SwapTags
