@@ -44,8 +44,8 @@ leftwm-command "SendWindowToTag 2" "SendWorkspaceToTag 0 2"
 | FocusWindowDown | | |
 | FocusWindowUp | | |
 | FocusWindowTop | `toggle` | Focus to top (main) window. If `toggle` is true, select the previous window if already on the top window. Only available in LeftWM >=0.2.11. |
-| FocusNextTag | | |
-| FocusPreviousTag | | |
+| FocusNextTag | ```behavior``` | string (defaults empty), determines command behavior. No value or ```default``` will simply move focus to the next tag, ```goto_used``` and ```ignore_empty``` will go to the next used tag, and ```goto_empty``` and ```ignore_used``` will go to the next empty tag. |
+| FocusPreviousTag | ```behavior``` | string (defaults empty), determines command behavior. No value or ```default``` will simply move focus to the previous tag, ```goto_used``` and ```ignore_empty``` will go to the previous used tag, and ```goto_empty``` and ```ignore_used``` will go to the previous empty tag. |
 | FocusWorkspaceNext | | |
 | FocusWorkspacePrevious | | |
 | ToggleFullScreen | | Makes currently focused window fullscreen/non-fullscreen |
