@@ -422,6 +422,7 @@ A few notes:
 * The order of the fields does not matter, but it is recommended to keep the style uniform throughout the file for easier maintenance and troubleshooting.
 * `NumLock` and `CapsLock` are ignored as modifiers for keys, and will have no effect on your keybindings. See [`lefthk_core::grab_key`](https://github.com/leftwm/lefthk/blob/main/lefthk-core/src/xwrap.rs) for specifics.
   * Because these modifiers are ignored, you can't bind `KP_1` through `KP_9`. Run `xmodmap -pke | grep "KP_"` to see the alternative names for the keypad keys.
+  * If you want to use the NumPad for tag navigation you can find a config snippet [here](https://github.com/leftwm/leftwm/wiki/Troubleshooting#numpad-for-tags).
 
 # Keybind Commands
 
