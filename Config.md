@@ -402,10 +402,6 @@ scratchpad: [
 
 All other commands are keybindings. you can think of key bindings as a way of telling LeftWM to do something when a key combination is pressed. There are several types of key bindings. In order for the keybind event to fire, the keys listed in the modifier section should be held down, and the key in the key section should then be pressed. [Here is a list of all keys LeftWM can use as a modifier or a key](https://github.com/leftwm/lefthk/blob/main/lefthk-core/src/xkeysym_lookup.rs#L50).
 
-**Note: As it is a comon pitfall for users of AZERTY keyboards you can find the relevant keysyms for tag related keybinds [here](https://github.com/leftwm/leftwm/wiki/Troubleshooting#azerty-mapping).**
-
-**Note: As of version 0.3.0, the modifier field does not need to be specified and can be a single value or an array**
-
 Example:
 
 `Ron` only uses the compact notation like this, so all the keybinds are supposed to be placed inside the brackets of `keybind: [...]`:
@@ -418,8 +414,13 @@ keybind: [
 ]
 ```
 
-**Note: even if blank, a modifier must be present! Use `modifier: []` for no modifier**
-**Note: that the order of the fields does not matter, but it is recommended to keep the style uniform throughout the file for easier maintenence and troubleshooting.**
+A few notes:
+
+* As it is a common pitfall for users of AZERTY keyboards you can find the relevant keysyms for tag related keybinds [here](https://github.com/leftwm/leftwm/wiki/Troubleshooting#azerty-mapping).
+* As of version 0.3.0, the modifier field does not need to be specified and can be a single value or an array.
+* **Even if blank, a modifier must be present! Use `modifier: []` for no modifier.**
+* The order of the fields does not matter, but it is recommended to keep the style uniform throughout the file for easier maintenance and troubleshooting.
+* `NumLock` and `CapsLock` are ignored as modifiers for keys, and will have no effect on your keybindings. See [`lefthk_core::grab_key`](https://github.com/leftwm/lefthk/blob/main/lefthk-core/src/xwrap.rs) for specifics.
 
 # Keybind Commands
 
