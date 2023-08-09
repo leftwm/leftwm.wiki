@@ -34,3 +34,26 @@
 | _ | underscore |
 | ç | ccedilla |
 | à | agrave |
+
+## NumPad for Tags
+Here is a config snippet for using the NumPad for Tag Navigation, just put this your `keybinds = [ ... ]` section in your `config.ron`:
+```rust
+        (command: GotoTag, value: "1", modifier: ["modkey"], key: "KP_End"),
+        (command: GotoTag, value: "2", modifier: ["modkey"], key: "KP_Down"),
+        (command: GotoTag, value: "3", modifier: ["modkey"], key: "KP_Next"),
+        (command: GotoTag, value: "4", modifier: ["modkey"], key: "KP_Left"),
+        (command: GotoTag, value: "5", modifier: ["modkey"], key: "KP_Begin"),
+        (command: GotoTag, value: "6", modifier: ["modkey"], key: "KP_Right"),
+        (command: GotoTag, value: "7", modifier: ["modkey"], key: "KP_Home"),
+        (command: GotoTag, value: "8", modifier: ["modkey"], key: "KP_Up"),
+        (command: GotoTag, value: "9", modifier: ["modkey"], key: "KP_Prior"),
+        (command: MoveToTag, value: "1", modifier: ["modkey", "Shift"], key: "KP_End"),
+        (command: MoveToTag, value: "2", modifier: ["modkey", "Shift"], key: "KP_Down"),
+        (command: MoveToTag, value: "3", modifier: ["modkey", "Shift"], key: "KP_Next"),
+        (command: MoveToTag, value: "4", modifier: ["modkey", "Shift"], key: "KP_Left"),
+        (command: MoveToTag, value: "5", modifier: ["modkey", "Shift"], key: "KP_Begin"),
+        (command: MoveToTag, value: "6", modifier: ["modkey", "Shift"], key: "KP_Right"),
+        (command: MoveToTag, value: "7", modifier: ["modkey", "Shift"], key: "KP_Home"),
+        (command: MoveToTag, value: "8", modifier: ["modkey", "Shift"], key: "KP_Up"),
+        (command: MoveToTag, value: "9", modifier: ["modkey", "Shift"], key: "KP_Prior"),
+```
