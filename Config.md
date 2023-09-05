@@ -423,6 +423,7 @@ A few notes:
 * `NumLock` and `CapsLock` are ignored as modifiers for keys, and will have no effect on your keybindings. See [`lefthk_core::grab_key`](https://github.com/leftwm/lefthk/blob/main/lefthk-core/src/xwrap.rs) for specifics.
   * Because these modifiers are ignored, you can't bind `KP_1` through `KP_9`. Run `xmodmap -pke | grep "KP_"` to see the alternative names for the keypad keys.
   * If you want to use the NumPad for tag navigation you can find a config snippet [here](https://github.com/leftwm/leftwm/wiki/Troubleshooting#numpad-for-tags).
+  * The value provided to commands referencing tags (ex. `GotoTag`), is not the name of the tag but the index of the tag in the tag list  (starting from 1 for the first tag).
 
 # Keybind Commands
 
