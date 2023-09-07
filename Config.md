@@ -344,6 +344,8 @@ Both `window_class` and `window_title` can be given as an exact string match or 
 
 These window rules are currently implemented:
 - `spawn_floating` When specified, spawns the window in floating or (when false) in tiling mode.
+- `spawn_fullscreen` When specified, spawns the window fullscreened or (when false) in tiling mode.
+- `spawn_sticky` When specified, makes the window sticky.
 - `spawn_on_tag` Spawns the window on the specified tag.
 - `spawn_on_workspace` Spawns window on the first found workspace on this output.
 - `spawn_on_workspace_id` When multiple workspaces are on a output, use the first/second/... found, starting with 1.
