@@ -34,6 +34,8 @@
 
 ## [XDG_RUNTIME_DIR](XDG_RUNTIME_DIR)
 
+## [XDG-DESKTOP-PORTAL](XDP-Config)
+
 ## [Troubleshooting](Troubleshooting)
 
 ## Legacy `toml` config
