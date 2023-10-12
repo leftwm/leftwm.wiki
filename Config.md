@@ -4,7 +4,7 @@
  All entries require a modifier, even if blank: `modifier: []`
  For migrating you old config to `ron` please follow this [guide](https://github.com/leftwm/leftwm/wiki/Migrate-Toml-To-Ron).
 
-Note: for config in `toml` please refer to the [legacy documentation](Config-toml).
+*Note: for config in `toml` please refer to the [legacy documentation](Config-toml).*
 
 ***Important: You will need to reload (recommended SoftReload, as it tries to preserve the WM state as far as possible) in order to apply changes to `config.ron`.***
 
@@ -80,7 +80,8 @@ There are basically three ways to autostart applications with `LeftWM` session l
 1. XDG_AUTOSTART: to use this, place a `.desktop` file in `~/.config/autostart` (more info about desktop entries can be found in the [ArchWiki](https://wiki.archlinux.org/title/Desktop_entries)
 2. `up`/`down` scripts in [the theme](https://github.com/leftwm/leftwm/wiki/Themes#requirements-for-a-theme---up-and-down-scripts)
 3. the same scripts can be placed in `~/.config/leftwm/` in order to be theme agnostic
-   *Note: there is no override rules between "theme-scripts" and "config-scripts", as they are agnostic of each other.*
+
+*Note: there is no override rules between "theme-scripts" and "config-scripts", as they are agnostic of each other.*
 
 # File Header
 
@@ -103,8 +104,6 @@ Example: `modkey: "Mod1"`
 
 The mousekey is similarly quite important. This value can be used to determine which key, when held, can assist a mouse drag in resizing or moving a floating window or making a window float or tile.
 For more info please read [this](https://stackoverflow.com/questions/19376338/xcb-keyboard-button-masks-meaning) post on x11 Mod keys.
-
-Default: `mousekey: "Mod4"`  (windows key)
 
 Default: `mousekey: "Mod4"`  (windows key)
 
@@ -131,8 +130,8 @@ Example: `disable_current_tag_swap: true` (returns to old behaviour)
 LeftWM now has 3 focusing behaviours (Sloppy, ClickTo, and Driven) and 2 options (focus_new_windows, sloppy_mouse_follows_focus), which alter the way focus is handled.
 These encompass 5 different patterns:
 1. Sloppy Focus. Focus follows the mouse, hovering over a window brings it to focus. This behaviour have a variant which is toggled with the `sloppy_mouse_follows_focus` option:
-- When `true`, the cursor will follow the focus and teleport to the window that takes focus.
-- When `false`, the cursor isn't moved by LeftWM at all.
+    - When `true`, the cursor will follow the focus and teleport to the window that takes focus.
+    - When `false`, the cursor isn't moved by LeftWM at all.
 2. Click-to-Focus. Focus follows the mouse, but only clicks change focus.
 3. Driven Focus. Focus disregards the mouse, only keyboard actions drive the focus.
 4. Event Focus. Focuses when requested by the window/new windows.
@@ -548,7 +547,7 @@ Example:
 
 ```rust
 (command: ToggleFloating,
-modifier: ["modkey", "Contorl"],
+modifier: ["modkey", "Control"],
 key: "f")
 ```
 
@@ -656,7 +655,7 @@ key: "m")
 
 ## NextLayout
 
-Changes the workspace to a new layout.
+Changes the workspace to the next layout.
 
 Default:
 
@@ -809,8 +808,9 @@ modifier: ["modkey"],
 key: "a")
 ```
 
-**Note: This command requires a value field to be specified**.
-**Note: This command does not apply to all layouts**.
+**Note: This command requires a value field to be specified.**
+
+**Note: This command does not apply to all layouts.**
 
 ## DecreaseMainWidth
 
@@ -826,6 +826,7 @@ key: "x")
 ```
 
 **Note: This command requires a value field to be specified**.
+
 **Note: This command does not apply to all layouts**.
 
 ## SetMarginMultiplier
@@ -841,9 +842,11 @@ modifier: ["modkey"],
 key: "m")
 ```
 
-**Note: This command requires a value field to be specified**.
+**Note: This command requires a value field to be specified.**
+
 *Note: The value needs to be a positive float, use "0.0" for no margins at all, use "1.0" to reset.*
-**Note: This command does not apply to all layouts**.
+
+**Note: This command does not apply to all layouts.**
 
 ## ToggleFullScreen
 
@@ -882,7 +885,8 @@ value: "Alacritty" /* Name set for the scratchpad */,
 modifier: ["modkey"],
 key: "p")
 ```
-**Note: This command requires a value field to be specified**.
+**Note: This command requires a value field to be specified.**
+
 **Note: This is only available in LeftWM >=0.2.8.**
 
 ## ReleaseScratchPad
