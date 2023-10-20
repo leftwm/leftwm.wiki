@@ -25,6 +25,7 @@
 - [Tag Behaviour](#tag-behaviour)
 - [Snapping Behaviour](#snapping-behaviour)
 - [Focus Behaviour](#focus-behaviour)
+- [Window Creation and Focus](#window-creation-and-focus)
 - [Layouts](#layouts)
 - [Layout Mode](#layout-mode)
 - [Tags](#tags)
@@ -144,6 +145,18 @@ focus_new_windows: true
 ```
 
 **Note: This is only available in LeftWM >=0.2.8.**
+
+# Window Creation and Focus
+In multi-workspace layouts (such as with multiple monitors), LeftWM will, by default, create a new window on the workspace where the cursor is currently located, even if that workspace is not the workspace which is focused.  In Click-to-Focus and Driven Focus modes, however, it is often desirable to create the window in the focused workspace, not the one wherein the mouse is located. The `create_follows_cursor` feature allows for changing this behavior.  New windows will be created in the workspace:
+
+- **Containing the cursor** when unset (`None`), `Some(true)`, or when the cursor is in `Sloppy` mode
+- **Which is focused** when set to `Some(false)`
+
+Default:
+```rust
+disable_cursor_reposition_on_resize = false
+```
+**Note: This is only available in LeftWM >=0.4.2.**
 
 # Layouts
 
