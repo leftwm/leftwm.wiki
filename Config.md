@@ -160,17 +160,21 @@ disable_cursor_reposition_on_resize = false
 
 # Layouts
 
-Leftwm supports user definable layouts. The relevant entries in the configuration file are the `layouts` and `layout_definitions` list.
+Leftwm supports user definable layouts. The relevant entries in the configuration file are the `layouts` and `layout_definitions` lists.
 
 The layouts named `Monocle` and `MainAndDeck` are treated specially by `leftwm` as they involve reshuffling the window order when the focus is changed.
+
+Only the layouts whose name appears in `layouts` will be accessible when switching layouts through the commands `NextLayout`, `PreviousLayout` and `SetLayout`. Each layout appearing in the `layouts` list must have a corresponding definition in `layout_definitions`.
+
+*Note*: Currently you must new names for your own custom entries in the `layout_definitions`, i.e., you cannot use the default names.
 
 Example:
 
 ```rust
 layouts: [
-    Monocle,
-    MainAndDeck,
-    MainAndVertStack,
+    "Monocle",
+    "MainAndDeck",
+    "MainAndVertStack",
 ],
 layout_definitions: [
     (name: "EvenHorizontal", flip: None, rotate: North, reserve: None, columns: (flip: None, rotate: North, main: None, stack: (flip: None, rotate: North, split: Vertical), second_stack: None)),
