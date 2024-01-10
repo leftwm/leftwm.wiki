@@ -18,6 +18,7 @@ _Note: for config in `toml` pleas refer to the [legacy documentation](Theme-Conf
 - [Gutters](#gutters)
 - [Border Colors](#border-colors)
 - [On New Window Command](#on-new-window-command)
+- [Default Width / Height](#default-width-height)
 - [Minimal Requirements](#minimal-requirements)
 
 # File Header
@@ -109,6 +110,24 @@ focused_border_color: "#FF0000"
 This is a command to run every time a new window is opened.
 
 Example : `on_new_window: "echo Hello World"`
+
+# Default Width / Height
+
+You can set the default width and height, in pixels, of scratchpad windows using the directives `default_width` and `default_height`. If None, then the value 800 pixels is used.
+
+Defaults:
+
+```rust
+default_width: 800
+default_height: 800
+```
+
+# On New Window Command
+
+This is a command to run every time a new window is opened.
+
+Example : `on_new_window: "echo Hello World"`
+
 
 # Minimal Requirements
 In order to be parsable a theme at minimum must contain the fields: 
