@@ -209,6 +209,16 @@ Default: `tags: ["1", "2", "3", "4", "5", "6", "7", "8", "9"]`
 
 Example: `tags: ["Browser ♖", "Term ♗", "Shell ♔", "Code ♕"]`
 
+# Default Height and Width for Floating Windows
+
+The command `ToggleFloating` toggles the focused window between tiling and floating modes. The configuration settings `default_height` and `default_width` are used to determine the dimensions when switching from tiling to floating.
+
+Default:
+```
+default_width: 800,
+default_height: 600,
+```
+
 # Max Window Width
 
 > This feature was introduced in PR [#482](https://github.com/leftwm/leftwm/pull/482)
