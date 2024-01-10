@@ -29,7 +29,7 @@
 - [Layouts](#layouts)
 - [Layout Mode](#layout-mode)
 - [Tags](#tags)
-- [Default Height and Width for Floating Windows](#default-height-width)
+- [Default Height and Width for Floating Windows](#default-height-and-width-for-floating-windows)
 - [Max Window Width](#max-window-width)
 - [Workspaces](#workspaces)
 - [Window Rules](#window-rules)
