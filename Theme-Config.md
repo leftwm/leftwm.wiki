@@ -18,7 +18,7 @@ _Note: for config in `toml` pleas refer to the [legacy documentation](Theme-Conf
 - [Gutters](#gutters)
 - [Border Colors](#border-colors)
 - [On New Window Command](#on-new-window-command)
-- [Default Width / Height](#default-width-height)
+- [Default Width / Height](#default-width--height)
 - [Minimal Requirements](#minimal-requirements)
 
 # File Header
