@@ -19,6 +19,8 @@
 - [Configuring LeftWM](#configuring-leftwm)
 - [Autostart](#autostart)
 - [File Header](#file-header)
+- [Logging](#logging)
+- [Backend](#backend)
 - [Modkey](#modkey)
 - [Mousekey](#mousekey)
 - [Disable Tile Dragging](#disable-tile-dragging)
@@ -92,6 +94,26 @@ Some fields in this config are optional. By default `ron` expects you to wrap th
 ```rust
 #![enable(implicit_some)]
 ```
+
+# Logging
+
+Logging level is controlled by the `log_level` option. 
+You can change it at any time and reload LeftWM for it to apply (`SoftReload` or `HardReload` commands).
+
+Possible values are the usual logging levels, from most verbose to less: `trace`, `info`, `debug`, `error`.
+
+# Backend
+
+Leftwm has currently two implemented backends:
+
+- `XLib` is the legacy backend, using the `libX11` C library.
+- `X11rb`, based on the `x11rb` crate, a rust implementation of x11.
+
+You can switch backend with the `backend` option:
+
+Default: `backend: XLib`
+
+Example: `backend: X11rb`
 
 # Modkey
 
