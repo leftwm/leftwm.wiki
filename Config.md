@@ -424,6 +424,7 @@ window_rules: [
 would spawn also the children windows on tag 3 even if the parent krita window was moved to a different tag after launch (which is quite annoying!). In this case, the user most likely wants to use the `window_title` for the parent window or define other rules for the different child windows (`window_title` rules take precedence over `window_class` rules).
 
 **Note: This is only available in LeftWM >=0.3.0.**
+
 # Scratchpads
 
 A scratchpad is a set of windows which you can call to any tag and hide it when not needed. These windows can be any set of application which can be run from a terminal. To call a scratchpad you will require a keybind for [ToggleScratchPad](#togglescratchpad). When you want to manipulate the currently focused scratchpad, other commands like [ReleaseScratchPad](#releasescratchpad), [AttachScratchPad](#attachscratchpad) and [NextScratchPadWindow/PrevScratchPadWindow](#nextscratchpadwindowprevscratchpadwindow) are available.
@@ -442,7 +443,7 @@ scratchpad: [
 ]
 ```
 
-**Note: The scratchpad and `ToggleScratchPad` are only available in LeftWM >=0.2.8, the other scratchpad manipulating commands in LeftWM 0.2.11**, and `args` in >0.5.1
+**Note: The scratchpad and `ToggleScratchPad` are only available in LeftWM >=0.2.8, the other scratchpad manipulating commands in LeftWM 0.2.11, and `args` in >0.5.1**
 
 # Keybind
 
