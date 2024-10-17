@@ -35,6 +35,8 @@
 - [Max Window Width](#max-window-width)
 - [Workspaces](#workspaces)
 - [Window Rules](#window-rules)
+  - [When should we match the different properties?](#when-should-we-match-the-different-properties)
+  - [Window Hiding Strategies](#window-hiding-strategies)
 - [Scratchpads](#scratchpads)
 - [Keybind](#keybind)
 - [Keybind Commands](#keybind-commands)
@@ -393,6 +395,7 @@ These window rules are currently implemented:
 - `spawn_on_tag` Spawns the window on the specified tag.
 - `spawn_on_workspace` Spawns window on the first found workspace on this output.
 - `spawn_on_workspace_id` When multiple workspaces are on a output, use the first/second/... found, starting with 1.
+- `hiding_strategy` When specified, will force the window to hide in a certain way. See [Window Hiding Strategies](#window-hiding-strategies) for values. (**Note: This is only available in LeftWM >=0.5.2.**)
 
 Example:
 
@@ -406,6 +409,8 @@ window_rules: [
   ( window_class: "*.app_2*", spawn_on_tag: 2 ),
   // windows whose window_title matches `*.app_5.*` regular expression will be spawn on tag 5
   ( window_title: "*.app_5.*", spawn_on_tag: 5 ),
+  // windows whose window_title matches `*.app_6.*` regular expression will use the unmap hiding strategy
+  ( window_title: "*.app_6.*", hiding_strategy: "Unmap"),
 ]
 ```
 
@@ -424,6 +429,13 @@ window_rules: [
 would spawn also the children windows on tag 3 even if the parent krita window was moved to a different tag after launch (which is quite annoying!). In this case, the user most likely wants to use the `window_title` for the parent window or define other rules for the different child windows (`window_title` rules take precedence over `window_class` rules).
 
 **Note: This is only available in LeftWM >=0.3.0.**
+
+### Window Hiding Strategies
+- `Map` (Default) Move the windows out of the visible area and don't minilize them. This should allow all applications to be captured by any other applications.This could result in higher resource usage, since windows will render their content like normal even if hidden.
+- `Unmap` The common behaviour for a window manager, but it prevents hidden windows from being captured by other applications
+- `MoveMinimize` Move the windows out of the visible area, so it can still be captured by some applications. We still inform the window that it is in a "minimized"-like state, so it can probably decide to not render its content as if it was focused.
+
+**Note: This is only available as a window rule in LeftWM >=0.5.2.**
 
 # Scratchpads
 
