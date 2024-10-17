@@ -410,7 +410,7 @@ window_rules: [
   // windows whose window_title matches `*.app_5.*` regular expression will be spawn on tag 5
   ( window_title: "*.app_5.*", spawn_on_tag: 5 ),
   // windows whose window_title matches `*.app_6.*` regular expression will use the unmap hiding strategy
-  ( window_title: "*.app_6.*", hiding_strategy: "Unmap"),
+  ( window_title: "*.app_6.*", hiding_strategy: Unmap),
 ]
 ```
 
