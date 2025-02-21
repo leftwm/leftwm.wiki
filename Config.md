@@ -340,7 +340,7 @@ Example (two workspaces on a single ultrawide):
 ```rust
 workspaces: [
     ( output: "HDMI-1", y: 0, x: 0, height: 1440, width: 1720 ),
-    ( output: "HDMI-1", y: 0, x: 1720, height: 1440, width: 1720 ),
+    ( output: "HDMI-1", y: 0, x: 1720, height: 1440, width: 1720, default_layout: "Monocle" ),
 ]
 ```
 You can also use the `relative` field to simplify configuration. If set to `true`, all size-related fields get relative to the output's current setup. You can set multiple workspaces per screen.
@@ -363,6 +363,21 @@ gutter: [
     ( side: Right, value: 20, output: "eDP1", id: 2 )
 ]
 ```
+
+Finally, you can assign a specific set of layouts and a default layout to a workspace. To do so, you'll need to set the [layout_mode](#layout-mode) to workspace:
+```rust
+layout_mode: Workspace
+```
+
+You'll then be able to specify a default layout or set of layouts to assign to a workspace for a workspace; e.g. for setting the default layout of workspace 1 to `Monocle` and the available layouts for the workspace to `Monocle` and `Fibonacci`:
+
+```rust
+workspaces: [
+    ( output: "HDMI-1", y: 0, x: 0, height: 1440, width: 1720, default_layout: "Monocle", layouts: ["Fibonacci", "Monocle"]),
+]
+```
+> Default layouts feature was introduced in #1301 (v0.5.5)
+
 
 # Auto Derive Workspaces
 
