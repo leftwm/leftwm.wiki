@@ -12,6 +12,7 @@
 | Keybinding doesn't work/foreign keyboards | You may need to set the modifier (`modifier = []`) or to specify the name of the key, e.g. `eacute` for é. If it is a keypad number, use a modkey with value `lock`.| Refer to [this](https://docs.rs/x11/latest/x11/keysym/index.html) list of keys |
 | Keybinding doesn't work | It's likely you need to specify a value, a modifier, or have a typo. | Refer to the definition above or open an issue |
 | Not all required binaries present | It's likely you don't have all required binaries in your PATH variable. | Try the following: Install leftwm using `cargo install --path {path}` where {path} is a directory in your PATH variable; set the PATH variable, usually in .bashrc, .profile, or similar depending on your shell |
+| LeftWM is not obeying a Workspace `default_layout` | It's likely you don't have `layout_mode` variable set to `Workspace` | Try the following: Update the config.ron `layout_mode` to use `Workspace`: `layout_mode: Workspace` |
 
 *Note: until the final deprecation of `toml` if no `config.ron` is found, leftwm will try to load a legacy `config.toml` only if that isn't found either it will write a new `config.ron` based on the intelnal `default` config.*
 
