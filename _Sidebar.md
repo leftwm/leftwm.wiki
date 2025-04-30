@@ -12,6 +12,7 @@
 [Tags](Config#tags)\
 [Workspaces](Config#workspaces)\
 [Scratchpads](Config#scratchpads)\
+[State File](Config#state-file)\
 [Keybind](Config#keybind)\
 [Keybind-Commands](Config#keybind-commands)
 
