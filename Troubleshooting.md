@@ -21,6 +21,8 @@
 |-|-|:-:|
 | Leftwm-check works, but I still get a black screen | You may not have a theme. | Attempt to execute a keybinding (e.g. terminal: modkey+Shift+Return). |
 | Leftwm-check works, but I still get a black screen and keybindings don't work | You may not have XDG_RUNTIME_DIR set. | Install elogind or follow the guide. |
+| Leftwm binary not present | Leftwm binary not found after install. | Install/build with `--features leftwm-watchdog` |
+
 
 ## Azerty mapping
 | Key | Keysyms |
