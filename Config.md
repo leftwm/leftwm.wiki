@@ -38,6 +38,7 @@
   - [When should we match the different properties?](#when-should-we-match-the-different-properties)
   - [Window Hiding Strategies](#window-hiding-strategies)
 - [Scratchpads](#scratchpads)
+- [State Path](#state-path)
 - [Keybind](#keybind)
 - [Keybind Commands](#keybind-commands)
   - [Execute](#execute)
@@ -472,6 +473,17 @@ scratchpad: [
 
 **Note: The scratchpad and `ToggleScratchPad` are only available in LeftWM >=0.2.8, the other scratchpad manipulating commands in LeftWM 0.2.11, and `args` in >0.5.1**
 
+# State File
+Beginning with 0.4.0 (and earlier versions as config option `state`), LeftWM provides the option to [SoftReload](#softreload) into the previous LeftWM state (with all windows, tags, etc. preserved where possible) by creating a temporary state file to load into. By default, the temporary state file is created at `/tmp/leftwm.state`, but can be configured to be any file you'd like, e.g.: `/var/tmp/leftwm-state.state`. Passing a value of None is equivalent to `/tmp/leftwm.state`.
+
+Default: `state_path: "/tmp/leftwm.state"`
+
+Example:  `state_path: "/var/tmp/leftwm.state"` 
+
+**Note #1: updating this value for the first time will lose any state you currently have as your existing session will write to the old value and the new session will try to load the state file from the new value.**
+
+**Note #2: This is only available in LeftWM >=0.4.0.**
+
 # Keybind
 
 All other commands are keybindings. you can think of key bindings as a way of telling LeftWM to do something when a key combination is pressed. There are several types of key bindings. In order for the keybind event to fire, the keys listed in the modifier section should be held down, and the key in the key section should then be pressed. [Here is a list of all keys LeftWM can use as a modifier or a key](https://github.com/leftwm/lefthk/blob/main/lefthk-core/src/xkeysym_lookup.rs#L50).
@@ -530,7 +542,7 @@ key: "b")
 
 ## SoftReload
 
-Restarts LeftWM but remembers the state of all windows. This is useful when playing with the config file or themes.
+Restarts LeftWM but remembers the state of all windows as stored in the [State File](#state-file). This is useful when playing with the config file or themes.
 
 Default:
 
