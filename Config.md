@@ -32,7 +32,7 @@
 - [Layout Mode](#layout-mode)
 - [Tags](#tags)
 - [Default Height and Width for Floating Windows](#default-height-and-width-for-floating-windows)
-- [Max Window Width](#max-window-width)
+- ~~[Max Window Width (removed)](#max-window-width-removed)~~
 - [Workspaces](#workspaces)
 - [Window Rules](#window-rules)
   - [When should we match the different properties?](#when-should-we-match-the-different-properties)
@@ -245,9 +245,9 @@ default_width: 800,
 default_height: 600,
 ```
 
-# Max Window Width
-
-> This feature was introduced in PR [#482](https://github.com/leftwm/leftwm/pull/482)
+# Max Window Width (removed)
+⚠️ Removed in 0.5.2 ⚠️
+> This feature was removed in 0.5.2 / PR [#1260](https://github.com/leftwm/leftwm/pull/1260) and introduced in PR [#482](https://github.com/leftwm/leftwm/pull/482). It is left here strictly for reference.
 
 You can configure a `max_window_width` to limit the width of the tiled windows (or rather, the width of columns in a layout). This feature comes in handy when working on ultra-wide monitors where you don't want a single window to take the complete workspace width.
 
@@ -325,7 +325,7 @@ max_window_width: 1200,
 )]
 ```
 
-**Note: This is only available in LeftWM >=0.2.9. It is currently only available through aur/leftwm-git or building from source.**
+**Note: This is only available in LeftWM >=0.2.9, <=0.5.1.**
 
 # Workspaces
 
