@@ -25,7 +25,6 @@
 - [Mousekey](#mousekey)
 - [Disable Tile Dragging](#disable-tile-dragging)
 - [Tag Behaviour](#tag-behaviour)
-- [Snapping Behaviour](#snapping-behaviour)
 - [Focus Behaviour](#focus-behaviour)
 - [Window Creation and Focus](#window-creation-and-focus)
 - [Layouts](#layouts)
